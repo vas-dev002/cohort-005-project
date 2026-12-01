@@ -1,5 +1,5 @@
 export type NoteDraft = {
-  /** Characters typed, shown against the limit. */
+  /** Characters the server would store, shown against the limit. */
   length: number;
   tooLong: boolean;
   empty: boolean;
@@ -13,10 +13,13 @@ export function readDraft(
   savedBody: string | null,
   maxLength: number
 ): NoteDraft {
-  const length = draft.length;
+  // The save action trims before it checks the limit and stores the body, so
+  // judge the trimmed text; otherwise a stray newline reads as unsaved forever.
+  const trimmed = draft.trim();
+  const length = trimmed.length;
   const tooLong = length > maxLength;
-  const empty = draft.trim().length === 0;
-  const dirty = draft !== (savedBody ?? "");
+  const empty = length === 0;
+  const dirty = trimmed !== (savedBody ?? "");
   return {
     length,
     tooLong,

@@ -14,15 +14,35 @@ describe("describeNoteDraft", () => {
     });
   });
 
-  it("treats whitespace as empty, but as a change", () => {
+  it("treats whitespace as empty, with nothing to save", () => {
     const draft = describeNoteDraft({
       draft: "   ",
       savedBody: null,
       maxLength: 10,
     });
     expect(draft.empty).toBe(true);
-    expect(draft.dirty).toBe(true);
+    expect(draft.dirty).toBe(false);
     expect(draft.canSave).toBe(false);
+  });
+
+  it("is saved once the server has stored the trimmed text", () => {
+    const draft = describeNoteDraft({
+      draft: "  saved\n",
+      savedBody: "saved",
+      maxLength: 10,
+    });
+    expect(draft.dirty).toBe(false);
+    expect(draft.canSave).toBe(false);
+  });
+
+  it("can save text that is over the limit only by its surrounding whitespace", () => {
+    const draft = describeNoteDraft({
+      draft: ` ${"a".repeat(10)} `,
+      savedBody: null,
+      maxLength: 10,
+    });
+    expect(draft.tooLong).toBe(false);
+    expect(draft.canSave).toBe(true);
   });
 
   it("can save new text within the limit", () => {
