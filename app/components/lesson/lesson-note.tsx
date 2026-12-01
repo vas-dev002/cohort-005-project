@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { useFetcher } from "react-router";
 import { Lock, NotebookPen } from "lucide-react";
+import { CharacterCounter } from "~/components/character-counter";
 import { Button } from "~/components/ui/button";
 import { Card, CardContent } from "~/components/ui/card";
 import { Textarea } from "~/components/ui/textarea";
-import { cn, formatRelativeTime } from "~/lib/utils";
+import { formatRelativeTime } from "~/lib/utils";
 import { MAX_NOTE_LENGTH } from "~/lib/notes";
 import { describeNoteDraft } from "~/modules/note-draft";
 
@@ -51,7 +52,7 @@ export function LessonNote({ note }: { note: SavedNote }) {
               dirty={draft.dirty}
               updatedAt={note?.updatedAt}
             />
-            <NoteCounter length={draft.length} tooLong={draft.tooLong} />
+            <CharacterCounter length={draft.length} max={MAX_NOTE_LENGTH} />
           </div>
           <p className="text-xs text-muted-foreground">
             Only you can read your notes. Find them again from Saved.
@@ -59,25 +60,6 @@ export function LessonNote({ note }: { note: SavedNote }) {
         </fetcher.Form>
       </CardContent>
     </Card>
-  );
-}
-
-function NoteCounter({
-  length,
-  tooLong,
-}: {
-  length: number;
-  tooLong: boolean;
-}) {
-  return (
-    <span
-      className={cn(
-        "ml-auto text-xs",
-        tooLong ? "text-destructive" : "text-muted-foreground"
-      )}
-    >
-      {length} / {MAX_NOTE_LENGTH}
-    </span>
   );
 }
 

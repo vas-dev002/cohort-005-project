@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useFetcher } from "react-router";
 import { toast } from "sonner";
 import { MessageSquare, Pencil, Reply, Trash2 } from "lucide-react";
+import { CharacterCounter } from "~/components/character-counter";
 import { Button } from "~/components/ui/button";
 import { Card, CardContent } from "~/components/ui/card";
 import { Textarea } from "~/components/ui/textarea";
@@ -115,14 +116,7 @@ function CommentForm({
           </Button>
         )}
 
-        <span
-          className={cn(
-            "ml-auto text-xs",
-            tooLong ? "text-destructive" : "text-muted-foreground"
-          )}
-        >
-          {body.length} / {MAX_COMMENT_LENGTH}
-        </span>
+        <CharacterCounter length={body.length} max={MAX_COMMENT_LENGTH} />
       </div>
 
       <p className="text-xs text-muted-foreground">

@@ -13,7 +13,7 @@ import { LessonProgressStatus } from "~/db/schema";
 import { formatDuration } from "~/lib/utils";
 import { CommentThread } from "~/components/comment-thread";
 import { YouTubePlayer } from "~/components/youtube-player";
-import { LessonNote } from "~/components/lesson-note";
+import { LessonNote } from "~/components/lesson/lesson-note";
 import { CurriculumSidebar } from "./curriculum-sidebar";
 import { LessonBreadcrumb } from "./lesson-breadcrumb";
 import { BookmarkToggle } from "./bookmark-toggle";
