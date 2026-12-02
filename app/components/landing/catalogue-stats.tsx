@@ -1,6 +1,6 @@
-import type { CatalogueStats as Stats } from "~/modules/landing-page/index.server";
+import type { CatalogueStats } from "~/modules/landing-page/index.server";
 
-export function CatalogueStats({ stats }: { stats: Stats }) {
+export function CatalogueStatsStrip({ stats }: { stats: CatalogueStats }) {
   const figures = [
     { value: stats.courses, label: "Published courses" },
     { value: stats.lessons, label: "Lessons to work through" },

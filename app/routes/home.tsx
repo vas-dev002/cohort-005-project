@@ -2,7 +2,7 @@ import type { Route } from "./+types/home";
 import { DevUI } from "~/components/dev-ui";
 import { LandingHeader } from "~/components/landing/landing-header";
 import { LandingHero } from "~/components/landing/landing-hero";
-import { CatalogueStats } from "~/components/landing/catalogue-stats";
+import { CatalogueStatsStrip } from "~/components/landing/catalogue-stats";
 import { FeaturedCourses } from "~/components/landing/featured-courses";
 import { LandingFooter } from "~/components/landing/landing-footer";
 import { landingPage } from "~/modules/landing-page/index.server";
@@ -64,7 +64,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
           featuredCourses={featuredCourses}
           signedIn={signedIn}
         />
-        <CatalogueStats stats={stats} />
+        <CatalogueStatsStrip stats={stats} />
         <FeaturedCourses courses={featuredCourses} />
       </main>
       <LandingFooter signedIn={signedIn} />
