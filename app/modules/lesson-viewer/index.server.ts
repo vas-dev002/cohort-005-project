@@ -17,6 +17,7 @@ export {
   markLessonComplete,
   markLessonInProgress,
 } from "./lib/progress.server";
+export type { RenderedComment } from "./lib/thread.server";
 export {
   getCommentById,
   getLessonThread,
