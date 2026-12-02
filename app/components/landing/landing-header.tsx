@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { useState, useEffect } from "react";
+import { useDarkMode } from "~/components/use-dark-mode";
 import { Moon, Sun } from "lucide-react";
 import { Button } from "~/components/ui/button";
 
@@ -39,20 +39,7 @@ const NAV_LINK =
   "text-sm font-medium text-muted-foreground transition-colors hover:text-foreground";
 
 function ThemeToggle() {
-  const [isDark, setIsDark] = useState(false);
-
-  useEffect(() => {
-    setIsDark(document.documentElement.classList.contains("dark"));
-  }, []);
-
-  function toggleDarkMode() {
-    const next = !isDark;
-    setIsDark(next);
-    document.documentElement.classList.toggle("dark", next);
-    try {
-      localStorage.setItem("cadence-theme", next ? "dark" : "light");
-    } catch {}
-  }
+  const { isDark, toggleDarkMode } = useDarkMode();
 
   return (
     <button
